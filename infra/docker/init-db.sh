@@ -1,0 +1,9 @@
+#!/bin/bash
+set -e
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<-EOSQL
+    CREATE DATABASE autix_chat;
+    CREATE DATABASE user_system;
+    GRANT ALL PRIVILEGES ON DATABASE autix_chat TO $POSTGRES_USER;
+    GRANT ALL PRIVILEGES ON DATABASE user_system TO $POSTGRES_USER;
+EOSQL
